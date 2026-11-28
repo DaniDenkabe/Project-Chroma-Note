@@ -713,7 +713,7 @@ std::ifstream file(std::string(home) + "/data.txt");
                         break;
 
                     case 15:
-                        input *= 100.f
+                        input *= 100.f;
                         if (positive && input <= 100000)
                             delayAmounts[voice] = input; 
                         break;
@@ -774,7 +774,7 @@ std::ifstream file(std::string(home) + "/data.txt");
 
                     case 29:
                         bends[voice] = std::clamp((1.f/15.f) * input, 0.f, 1.f);  
-                        added = 
+                        added = 2;
                         break;
 
                     case 30:
