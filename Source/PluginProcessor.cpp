@@ -774,7 +774,7 @@ std::ifstream file(std::string(home) + "/data.txt");
 
                     case 29:
                         bends[voice] = std::clamp((1.f/15.f) * input, 0.f, 1.f);  
-                        int added = 2;
+
                         break;
 
                     case 30:
