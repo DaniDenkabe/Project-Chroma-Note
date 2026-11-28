@@ -629,7 +629,7 @@ std::ifstream file(std::string(home) + "/data.txt");
                 int voice = std::stof(strVoice);
                 float input = std::stof(data);
                 int param = std::stof(strParam);
-                bool negative = input < 0;
+                bool positive = input >= 0;
 
 //                std::cout << "voice: " << voice << " input: " << input << " param: " << param << "\n";
                 switch (param) {
@@ -643,15 +643,13 @@ std::ifstream file(std::string(home) + "/data.txt");
                         break;
 
                     case 2:
-                        if (!negative) {
+                        if (positive) 
                             freqs[voice] = input / 100;
-                        }
                         break;
 
                     case 3:
-                        if (!negative) {
+                        if (positive) 
                             wows[voice] = input;         
-                        }
                         break;
 
                     case 4:
@@ -659,53 +657,71 @@ std::ifstream file(std::string(home) + "/data.txt");
                         break;
 
                     case 5:
-                        if (!negative) {
-                            lfos[voice] = input / 1000; 
-                        } 
+                        if (positive) 
+                            lfos[voice] = input / 1000;  
                         break;
 
                     case 6:
-                        saturations[voice] = std::clamp((10.f/100.f) * input, 0.f, 10.f); 
+                        input /= 10.f;
+                        if (positive && input <= 10.f)
+                            saturations[voice] = input; 
                         break;
 
                     case 7:
-                        highFreqs[voice] = std::clamp((100.f/1.f) * input, 20.f, 20000.f);    
+                        input *= 100;
+                        if (input >= 20.f && input <= 20000.f) 
+                            highFreqs[voice] = input;    
                         break;
 
                     case 8:
-                        lowFreqs[voice] =  std::clamp((100.f/1.f) * input, 20.f, 20000.f);    
+                        input *= 100;
+                        if (input >= 20.f && input <= 20000.f)
+                            lowFreqs[voice] = input;
                         break;
 
                     case 9:
-                        sampleFactors[voice] =  std::clamp((12.f/12.f) * input, 0.f, 12.f);
+                        if (positive && input <= 12)
+                            sampleFactors[voice] = input;
                         break;
 
                     case 10:
-                        bitDepths[voice] =  std::clamp((1.f/1.f) * input, 6.f, 16.f);         
+                        if (input >= 6.f && input <= 16.f)
+                            bitDepths[voice] = input;         
                         break;
 
                     case 11:
-                        threshs[voice] = std::clamp((1.f/2.f) * input, -50.f, 0.f);          
+                        input /= 2.f;
+                        if (input >= -50.f && !positive)
+                            threshs[voice] = input;          
                         break;
 
                     case 12:
-                        ratios[voice] =  std::clamp((1.f/1.f) * input, 1.f, 100.f);  
+                        if (input >= 1 && input <= 100)
+                            ratios[voice] =  input;  
                         break;
 
                     case 13:
-                        attacks[voice] =  std::clamp((2.f/1.f) * input, 0.f, 200.f);       
+                        input *= 2;
+                        if (positive && input <= 200)
+                            attacks[voice] =  input;       
                         break;
 
                     case 14:
-                        releases[voice] = std::clamp((2.f/1.f) * input, 0.f, 200.f);
+                        input *= 2;
+                        if (positive && input <= 200)
+                            releases[voice] = input;
                         break;
 
                     case 15:
-                        delayAmounts[voice] = std::clamp((100.f/1.f) * input, 0.f, 100000.f); 
+                        input *= 100.f
+                        if (positive && input <= 100000)
+                            delayAmounts[voice] = input; 
                         break;
 
                     case 16:
-                        loopLengths[voice] = std::clamp((1.f/10.f) * input, 1.f, 20.f);
+                        input /= 10.f;
+                        if (input >= 1 && input <= 20)
+                            loopLengths[voice] = std::clamp((1.f/10.f) * input, 1.f, 20.f);
                         break;
 
                     case 17:

@@ -612,7 +612,7 @@ def rotary_turned(e, pin0_state, pin1_state):
         param = e.param
         global start
         global home
-        index = voice * 31 + param
+        index = voice * 32 + param
 
 
         direction = 0
@@ -653,7 +653,7 @@ def button_pressed(voice, param, positive):
     global dataList
     global ctrl
 
-    index = 31 * voice + param
+    index = 32 * voice + param
     if param == 17 or param == 20 or param == 27:
         dataList[index] = (dataList[index] + 1) % 2
     else:
