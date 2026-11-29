@@ -418,7 +418,7 @@ def interrupt2B(channel):
             pressCheckList[2] = False
         else:
             pressCheckList[2] = True
-    if pin0 == 3
+    if pin0 == 3:
         encoderList["STUTTER RELEASE"].voice = selectedVoice
         rotary_turned(encoderList["STUTTER RELEASE"], pin0_state, pin1_state)
     if pin0 == 5:
