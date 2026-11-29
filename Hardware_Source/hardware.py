@@ -385,7 +385,7 @@ def interrupt2B(channel):
     pin0_state = (values >> pin0) & 1
     pin1_state = (values >> pin1) & 1
  
-    if pin0 == 0
+    if pin0 == 0:
         if pressCheckList[0]:
             button_pressed(selectedVoice, STUTTER_IS_ON, 1)
 
