@@ -259,7 +259,7 @@ def interrupt0B(channel):
 
 
 def interrupt1A(channel):
- #   print("!!!")
+    print("!!!")
 
     global selectedVoice
 
@@ -296,7 +296,7 @@ def interrupt1A(channel):
 
 
 def interrupt1B(channel):
-#    print("!!!")
+    print("!!!")
  
     global selectedVoice
 
@@ -332,7 +332,7 @@ def interrupt1B(channel):
 
 
 def interrupt2A(channel):
-    print("!!!")
+    # print("!!!")
 
     global selectedVoice
 
@@ -365,7 +365,7 @@ def interrupt2A(channel):
 
 
 def interrupt2B(channel):
-    print("!!!")
+    # print("!!!")
 
     global selectedVoice
 
