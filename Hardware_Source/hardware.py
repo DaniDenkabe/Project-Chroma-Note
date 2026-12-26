@@ -389,9 +389,9 @@ def interrupt2B(channel):
         if pressCheckList[0]:
             button_pressed(selectedVoice, STUTTER_IS_ON, 1)
 
-            value = bus.read_byte_data(address, 0x12)
+            value = bus.read_byte_data(MCP_ADDR2, 0x12)
             value ^= 0b01000000
-            bus.write_byte_data(address, 0x12, value)
+            bus.write_byte_data(MCP_ADDR2, 0x12, value)
 
             pressCheckList[0] = False
         else:
@@ -400,7 +400,7 @@ def interrupt2B(channel):
         if pressCheckList[1]:
             button_pressed(selectedVoice, LOOP_IS_ON, 1)
 
-            value = bus.read_byte_data(address, 0x12)
+            value = bus.read_byte_data(MCP_ADDR2, 0x12)
             value ^= 0b10000000
             bus.write_byte_data(address, 0x12, value)
 
@@ -411,9 +411,9 @@ def interrupt2B(channel):
         if pressCheckList[2]:
             button_pressed(selectedVoice, DELAY_IS_ON, 1)
 
-            value = bus.read_byte_data(address, 0x12)
+            value = bus.read_byte_data(MCP_ADDR2, 0x12)
             value ^= 0b00100000
-            bus.write_byte_data(address, 0x12, value)
+            bus.write_byte_data(MCP_ADDR2, 0x12, value)
 
             pressCheckList[2] = False
         else:
@@ -522,7 +522,7 @@ def interrupt3B(channel):
 
 
 def interrupt4A(channel):
- #   print("!!!")
+    print("!!!")
 
     global selectedVoice
 
@@ -559,7 +559,7 @@ def interrupt4A(channel):
 
 
 def interrupt4B(channel):
- #   print("!!!")
+    print("!!!")
 
     global selectedVoice
 
